@@ -1,3 +1,5 @@
+<p align="center"><img src="images/splunk-on-call-icon.png" width="96" alt="Plantão365 + Splunk On-Call" /></p>
+
 # Splunk On-Call: plugin do Plantão365
 
 Troca quem recebe a chamada no **Splunk On-Call** conforme a escala de plantão publicada no Plantão365, com fallback por e-mail e histórico de cada execução.

@@ -12,7 +12,7 @@ O plugin é instalado de arquivo `.p365` em **Configuração > Plugins** (ou pel
 
 ## Status
 
-Situação da integração, próxima leitura da escala, última sincronização e as ações **Testar conexão** e **Sincronizar agora**. **Configurar** abre o formulário; o link leva ao histórico.
+Situação da integração, próxima leitura da escala, última sincronização e as ações **Testar conexão** e **Sincronizar agora**. **Configurar** abre o formulário; o botão **Histórico de sincronizações** leva ao histórico.
 
 ![Status](images/tela-status.png)
 
