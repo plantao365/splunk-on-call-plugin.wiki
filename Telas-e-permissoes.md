@@ -1,26 +1,38 @@
 # Telas e permissões
 
-Capturas do plugin rodando no Plantão365 (menu **Integrações > Splunk**). Os dados são de demonstração: equipe, pessoas, credenciais e histórico são fictícios.
+Capturas do plugin rodando no Plantão365 (menu **Integrações > Splunk**, um único item de menu). Os dados são de demonstração: equipe, pessoas, credenciais e histórico são fictícios, e o Splunk é simulado.
 
-Rotas do plugin: `/ext/splunk-on-call` (Status), `/config`, `/history`, `/history/:id`.
+O plugin tem um item de menu e **abas**: **Visão geral**, **Configuração** (etapas Conexão, Time e política, Rotação e Escalonamento), **Membros**, **Avisos** e **Histórico**. Rota base `/ext/splunk-on-call`, com `?tab=` para a aba e `?step=` para a etapa da Configuração. Detalhe de execução em `history/:id` e formulário de aviso em `reminders/new` e `reminders/:key`.
 
 ## Instalação
 
 O plugin é instalado de arquivo `.p365` em **Configuração > Plugins** (ou pela CLI) e habilitado por um gestor.
 
-![Plugins instalados](images/tela-plugins-instalado.png)
+![Plugins instalados](images/tela-plugins.png)
 
-## Status
+## Visão geral
 
-Situação da integração, próxima leitura da escala, última sincronização e as ações **Testar conexão** e **Sincronizar agora**. **Configurar** abre o formulário; o botão **Histórico de sincronizações** leva ao histórico.
+Situação da integração, janela de leitura da escala, próxima leitura e a *Preparação da integração* (cada etapa com seu estado e um link para a tela). Mostra a última sincronização e as ações **Sincronizar agora** e **Testar conexão**. Alerta quando nenhum plantão publicado cobre o dia de hoje.
 
-![Status](images/tela-status.png)
+![Visão geral](images/tela-visao-geral.png)
 
 ## Configuração
 
-Formulário em rota própria, por equipe: conexão (endereço e credenciais, que nunca voltam para a tela, só os 4 últimos caracteres), política no Splunk, momento da troca, fallback e ativação.
+Etapas Conexão, Time e política, Rotação e Escalonamento. Veja [Configuração](Configuracao), [Política de escalonamento](Politica-de-escalonamento) e [Modos de chamada](Modos-de-chamada).
 
-![Configuração](images/tela-configuracao.png)
+![Time e política](images/tela-config-time-politica.png)
+
+## Membros
+
+Vínculo de cada membro com o Splunk, pelo e-mail. Veja [Membros](Membros).
+
+![Membros](images/tela-membros.png)
+
+## Avisos
+
+Regras de aviso por e-mail do plantão. Veja [Avisos por e-mail](Avisos-por-email).
+
+![Avisos](images/tela-avisos.png)
 
 ## Histórico
 
@@ -30,9 +42,9 @@ Cada tentativa de trocar quem recebe a chamada, com origem (agendada, manual ou 
 
 ## Detalhe da execução
 
-Cada item do lote: turno, plantonista, usuário no Splunk, ação (criado, mantido, removido, ignorado, falhou) e o erro. Neste exemplo, execução **parcial**: um turno ignorado por começar em menos de 30 min e um plantonista sem conta no Splunk.
+Cada item do lote: turno, plantonista, usuário no Splunk, ação (criado, mantido, removido, ignorado, falhou) e o erro. Neste exemplo, execução **parcial**: um turno ignorado por começar em menos de 30 minutos.
 
-![Detalhe da execução](images/tela-detalhe-parcial.png)
+![Detalhe da execução](images/tela-execucao.png)
 
 ## Permissões
 
@@ -40,13 +52,13 @@ O kernel prefixa com `splunk-on-call.` e o Admin as atribui aos papéis em **Con
 
 | Permissão | Libera |
 |---|---|
-| `config:manage` | Credenciais, política, troca e fallback |
-| `history:view` | Status e histórico |
+| `config:manage` | Configuração, Membros, regras de Avisos, credenciais, política, rotação e fallback |
+| `history:view` | Visão geral, Histórico e Avisos enviados |
 | `sync:run` | Sincronizar agora e testar conexão |
 
-## Estados do Status
+## Estados da Visão geral
 
 - *Integração indisponível*: `SPLUNK_PLUGIN_KEK` ausente ou inválida no servidor.
 - *Integração não configurada*: faltam endereço, credenciais, política ou usuário base.
 - *Credenciais configuradas, mas desativada*.
-- *Integração ativa*: mostra o deslocamento e a próxima leitura da escala.
+- *Integração ativa*: mostra a janela de leitura da escala e a próxima leitura.

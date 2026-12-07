@@ -23,4 +23,4 @@ Acrescente uma versão maior: `1:<antiga>,2:<nova>`. Novos valores usam a maior 
 
 ## Sem a chave
 
-O plugin sobe, mas registra aviso, a integração fica indisponível (503 `encryption_unavailable`) e **job e handlers de evento nem são registrados**.
+O plugin sobe, mas registra aviso, a integração fica indisponível (503 `encryption_unavailable`) e os jobs de sincronização e de virada de horário e os handlers de evento nem são registrados. O job de avisos por e-mail continua rodando, pois não depende das credenciais.
