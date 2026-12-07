@@ -6,7 +6,7 @@ O plugin tem um item de menu e **abas**: **Visão geral**, **Configuração** (e
 
 ## Instalação
 
-O plugin é instalado de arquivo `.p365` em **Configuração > Plugins** (ou pela CLI) e habilitado por um gestor.
+O plugin é instalado de arquivo `.p365` em **Configuração > Plugins** (ou pela CLI) e habilitado por um gestor. Na instalação o administrador autoriza os acessos ao core que o plugin declara (`schedule:read`, `members:read` e `members:email`); a listagem tem a coluna **Acesso ao core** para isso.
 
 ![Plugins instalados](images/tela-plugins.png)
 

@@ -34,6 +34,7 @@ O Splunk On-Call não tem "definir quem está de plantão". O plugin cria **over
 
 - Plantão365 com kernel de plugins **2.5.0 ou mais novo** (`kernelApi` `^2.5.0`). O menu **Integrações > Splunk** vem de `navGroups` (kernel 2.1.0); a ressincronização usa os eventos `schedule.published`, `schedule.changed` (kernel 2.5.0) e `schedule.deleted` (com `teamId`, kernel 2.4.0). Em kernel anterior o plugin não instala.
 - Node 22 ou mais novo.
+- Três acessos ao core, declarados em `requires` no manifesto e autorizados pelo administrador na instalação: `schedule:read` (plantões publicados), `members:read` (quem participa do rodízio e pode ser fallback) e `members:email` (casar o membro com o usuário do Splunk e enviar os avisos). Sem eles o `setup` falha com mensagem clara. O plugin lê esses dados pelo `ctx.core`, não direto das tabelas.
 - `SPLUNK_PLUGIN_KEK` no ambiente do host. Sem ela o plugin sobe, mas a integração fica indisponível.
 - No Splunk: API ID e API key **com escrita** (só admins do Splunk criam, em Integrations > API). O usuário base é escolhido na própria tela, na lista de usuários do time.
 
