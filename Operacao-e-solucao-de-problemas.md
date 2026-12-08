@@ -2,7 +2,9 @@
 
 ## Onde olhar
 
-**Integrações > Splunk > Histórico** e o detalhe da execução: cada item mostra o turno, o plantonista, o usuário no Splunk e a ação (`created`, `kept`, `removed`, `skipped`, `failed`) com a mensagem. A **Visão geral** mostra a última execução e o estado de cada etapa de preparação.
+**Integrações > Splunk > Histórico** e o detalhe da execução: cada item mostra o turno, o plantonista, o usuário no Splunk e a ação (`created`, `kept`, `removed`, `skipped`, `failed`) com a mensagem. A **Visão geral** mostra a última execução, o estado de cada etapa de preparação e a **fila de sincronização** (o que está *Pendente* ou *Processando*; veja [Telas e permissões](Telas-e-permissoes#fila-de-sincronização)).
+
+Pedido que continua *Pendente* bem além do início previsto: o job roda a cada 60 s, então confira se a integração está ativa, se há outra execução em andamento (a trava é por equipe) e o log do servidor (`Job do Splunk falhou`). Execução *Processando* por muito tempo: a próxima execução da equipe a encerra como falha (`interrupted`) quando a trava vence.
 
 ![Detalhe de uma execução parcial](images/tela-execucao.png)
 

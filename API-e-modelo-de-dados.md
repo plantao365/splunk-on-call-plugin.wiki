@@ -6,7 +6,7 @@ Montados em `/api/extensions/splunk-on-call`, sempre com a equipe selecionada (s
 
 | Método e rota | Permissão | O que faz |
 |---|---|---|
-| `GET /status` | `history:view` | Disponível, configurada, ativa, janela, última execução, próxima leitura, plantão de hoje |
+| `GET /status` | `history:view` | Disponível, configurada, ativa, janela, última execução, próxima leitura, plantão de hoje e `queue` (`pending`: `{ requestedAt, runsAt }` ou `null`; `running`: execução em andamento ou `null`) |
 | `GET /runs` · `GET /runs/:id` | `history:view` | Lista de execuções e detalhe com itens |
 | `GET /reminders/log` | `history:view` | Avisos enviados (100 mais recentes) |
 | `POST /test` | `sync:run` | Testa credenciais e policy (`healthCheck`) |
@@ -34,7 +34,7 @@ Erros do Splunk viram `splunk_<código>` (502) ou 422 quando `not_found` ou `inv
 | Tabela | Conteúdo |
 |---|---|
 | `team_config` | Uma linha por equipe: `enabled`, `api_url`, segredos cifrados e dicas (`api_id_enc`, `api_key_enc`, `routing_key_enc`, `*_hint`), `escalation_policy`, `base_username`, `splunk_team_slug`, `splunk_team_name`, `rotation_slug`, `rotation_applied`, `handoff_offset_minutes`, `horizon_days`, `fallback_user_ids`, `fallback_delay_minutes`, `reminders`, `routing_key_linked_at`, `routing_mode`, `business_hours_enabled`, `business_policy`, `people_rotation`, `unified_policy`, `workhours_applied`, `coverage_released`, `sync_lock_until`, `sync_requested_at` |
-| `sync_runs` | Histórico: `trigger` (`scheduled`, `manual`, `schedule-impact`), período, `status` (`running`, `success`, `partial`, `failed`, `skipped`), `changed`, `fallback_applied`, `assignments` (JSON), erro, início e fim |
+| `sync_runs` | Histórico: `trigger` (`scheduled`, `manual`, `schedule-impact`), período, `status` (`running`, `success`, `partial`, `failed`, `skipped`), `changed`, `fallback_applied`, `assignments` (JSON), erro, `requested_at` (quando o pedido nasceu; só nas execuções por mudança na escala), início e fim |
 | `managed_overrides` | Overrides criados pelo plugin: `public_id`, policy, usuário base (ou substituído), usuário atribuído, início, fim |
 | `reminder_log` | Avisos de plantão já enviados, por turno, regra e pessoa |
 | `integration_locks` | Travas de execução por equipe e escopo |

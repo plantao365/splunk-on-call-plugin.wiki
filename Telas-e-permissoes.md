@@ -12,9 +12,28 @@ O plugin é instalado de arquivo `.p365` em **Configuração > Plugins** (ou pel
 
 ## Visão geral
 
-Situação da integração, janela de leitura da escala, próxima leitura e a *Preparação da integração* (cada etapa com seu estado e um link para a tela). Mostra a última sincronização e as ações **Sincronizar agora** e **Testar conexão**. Alerta quando nenhum plantão publicado cobre o dia de hoje.
+Situação da integração, janela de leitura da escala, próxima leitura e a *Preparação da integração* (cada etapa com seu estado e um link para a tela). Mostra a **Fila de sincronização** (veja abaixo), a última sincronização e as ações **Sincronizar agora** e **Testar conexão**. Alerta quando nenhum plantão publicado cobre o dia de hoje.
 
 ![Visão geral](images/tela-visao-geral.png)
+
+### Fila de sincronização
+
+Seção da Visão geral com **só o que ainda não terminou**. O resultado das execuções concluídas ou com falha não aparece aqui: fica em **Histórico**.
+
+![Fila de sincronização](images/tela-fila-sincronizacao.png)
+
+| Situação | O que significa | Colunas |
+|---|---|---|
+| **Pendente** | Uma mudança na escala (publicar, alterar, excluir) foi registrada e aguarda o intervalo de 2 minutos antes de virar execução | *Criado em*: quando a mudança chegou. *Processamento*: "Início previsto" (criado em + 2 min; o job roda a cada 60 s, então pode atrasar até 1 min) |
+| **Processando** | A execução já começou e está falando com o Splunk | *Criado em*: quando a mudança chegou. *Processamento*: "Iniciado em" |
+
+- Sem nada aguardando, a seção mostra "Nada aguardando: todas as mudanças da escala já foram processadas." Esse é o estado mais comum.
+- Enquanto há pedido pendente ou execução em andamento, a tela se atualiza sozinha a cada 5 segundos. Quando a execução termina, a linha some da fila e o resultado aparece em **Histórico** e em *Última sincronização*.
+- Cada equipe tem no máximo **um pedido pendente**: várias mudanças dentro do intervalo se juntam em um só pedido (a hora de criação é a da última mudança). A fila mostra pedidos de sincronização, não cada evento da escala.
+- Uma mudança que chega durante uma execução fica pendente e gera uma nova execução depois dela.
+- Pedido de uma integração desativada não aparece.
+- **Sincronizar agora** (manual) não espera o intervalo: a execução entra direto como *Processando* e consome o pedido pendente, se houver.
+- Depois de uma execução por mudança na escala que termina com falha ou parcial, o plugin agenda nova tentativa para cerca de 1 hora depois: a fila mostra um *Pendente* com *Criado em* e *Início previsto* no futuro.
 
 ## Configuração
 
@@ -61,4 +80,4 @@ O kernel prefixa com `splunk-on-call.` e o Admin as atribui aos papéis em **Con
 - *Integração indisponível*: `SPLUNK_PLUGIN_KEK` ausente ou inválida no servidor.
 - *Integração não configurada*: faltam endereço, credenciais, política ou usuário base.
 - *Credenciais configuradas, mas desativada*.
-- *Integração ativa*: mostra a janela de leitura da escala e a próxima leitura.
+- *Integração ativa*: mostra a janela de leitura da escala, a próxima leitura e a fila de sincronização.

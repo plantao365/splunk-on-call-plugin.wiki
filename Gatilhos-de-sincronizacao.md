@@ -18,6 +18,21 @@ O handler só marca o pedido (barato e atômico com o evento). Payload fora do f
 
 O **job `sync`** roda a cada **60 s**, sincroniza quem tem pedido com **2 minutos ou mais** (debounce, para juntar várias edições em uma só chamada ao Splunk) e depois avalia a jornada de trabalho e a integração parada.
 
+### Fila de pedidos
+
+Entre o evento e a execução existe um pedido pendente: `team_config.sync_requested_at`. Ele é a **fila de processamento** da equipe e aparece na Visão geral como **Pendente** (veja [Telas e permissões](Telas-e-permissoes#fila-de-sincronização)).
+
+| Fase | Onde fica o dado |
+|---|---|
+| Pendente | `team_config.sync_requested_at` (um por equipe; novo evento sobrescreve com a hora mais recente) |
+| Processando | linha em `sync_runs` com `status = running`; ao começar, o pedido é limpo e a hora dele vai para `sync_runs.requested_at` |
+| Concluída, parcial, falha ou ignorada | `sync_runs` (aba Histórico) |
+
+- O pedido vence 2 minutos depois do último evento (`EVENT_DEBOUNCE_MS`); o job de 60 s o pega no ciclo seguinte.
+- Itens adiados por limite de tempo da execução: o pedido é recriado na hora e volta como Pendente, para continuar o que sobrou.
+- Execução por mudança na escala que termina `failed` ou `partial`: o pedido é recriado para **cerca de 1 hora depois** (nova tentativa). Na fila ele aparece como Pendente com *Criado em* e *Início previsto* no futuro.
+- Execuções `manual` e `scheduled` não têm pedido: *Criado em* é igual ao início. Uma execução manual consome o pedido pendente da equipe, se houver (a mudança entra na própria execução).
+
 ## Releitura periódica (`scheduled`)
 
 Rede de segurança (escala publicada sem evento, override apagado à mão no Splunk). Vence quando o último sucesso tem **6 h ou mais**, ou nunca houve. Depois de uma tentativa sem sucesso, espera **1 h** antes de tentar de novo (**6 h** se o último resultado foi `skipped`, pois o gestor pode estar montando a escala).
