@@ -9,7 +9,7 @@
 | 1 | Imediato (timeout 0) | Usuário base, ou a rotation `Plantão365 - <equipe>` quando ela existe. Os overrides do plugin recaem sobre ele |
 | 2 | Depois do atraso de fallback (0 a 1440 min, padrão 5) | Usuários de fallback, se houver (sem repetir o base) |
 
-Cada usuário de fallback precisa ter conta no Splunk, achada pelo e-mail. Se algum não tiver, a aplicação falha com `fallback_user_missing`.
+Cada usuário de fallback precisa ter conta no Splunk, achada pelo e-mail. Se algum não tiver, a aplicação falha com `fallback_user_missing` (422).
 
 ## Criar ou usar uma policy
 
@@ -33,7 +33,7 @@ Criada junto com a política e salva na configuração (a key salva à mão, se 
 
 ## Aplicar de novo
 
-Quando o fallback mudar, use **Reaplicar passos** (`POST /policy`). Em policy existente o plugin usa `PUT`, que **substitui todos os passos**. Por isso:
+Ao **salvar** uma mudança de fallback ou de atraso em Escalonamento, o plugin reaplica a policy sozinho (desde a 1.25.2). Se não conseguir (passos que o plugin não criou, ou erro do Splunk), a configuração fica salva e a tela avisa que a política não foi reaplicada: use então **Reaplicar passos** (`POST /policy`). Em policy existente o plugin usa `PUT`, que **substitui todos os passos**. Por isso:
 
 - se a policy tem passos com rotação, webhook, e-mail ou outra policy, a API responde **409 `policy_has_custom_steps`** a menos que `confirmReplace: true`;
 - a tela sempre pede confirmação antes ("Substituir os passos da política?").

@@ -16,10 +16,10 @@ O Splunk On-Call não tem "definir quem está de plantão". O plugin cria **over
 
 | Página | Conteúdo |
 |---|---|
-| [Como funciona](Como-funciona) | Modelo de overrides, janela de sincronização e fluxo da sincronização |
-| [Gatilhos de sincronização](Gatilhos-de-sincronizacao) | Eventos da escala, job, releitura periódica, manual, retentativas |
+| [Como funciona](Como-funciona) | Modelo de overrides, horizonte (até 365 dias, lotes e pendentes) e fluxo da sincronização |
+| [Gatilhos de sincronização](Gatilhos-de-sincronizacao) | Eventos da escala, job, releitura periódica e retentativas configuráveis, manual |
 | [Política de escalonamento](Politica-de-escalonamento) | Passo 1 (base) e passo 2 (fallback), rotation e routing key |
-| [Configuração](Configuracao) | Etapas Conexão, Time e política, Rotação e Escalonamento |
+| [Configuração](Configuracao) | Etapas Conexão, Time e política, Rotação, Sincronização e Escalonamento |
 | [Membros](Membros) | Vínculo de cada membro com o Splunk e convites |
 | [Modos de chamada](Modos-de-chamada) | Só plantão, horário comercial, policy única e rotação com as pessoas |
 | [Jornada de trabalho](Jornada-de-trabalho) | Todos são chamados durante a jornada da equipe |
@@ -32,7 +32,7 @@ O Splunk On-Call não tem "definir quem está de plantão". O plugin cria **over
 
 ## Requisitos
 
-- Plantão365 com kernel de plugins **2.5.0 ou mais novo** (`kernelApi` `^2.5.0`). O menu **Integrações > Splunk** vem de `navGroups` (kernel 2.1.0); a ressincronização usa os eventos `schedule.published`, `schedule.changed` (kernel 2.5.0) e `schedule.deleted` (com `teamId`, kernel 2.4.0). Em kernel anterior o plugin não instala.
+- Plantão365 ([plantao365/app](https://github.com/plantao365/app); o app 2.0.0 traz o kernel 2.5.0) com kernel de plugins **2.5.0 ou mais novo** (`kernelApi` `^2.5.0`). O menu **Integrações > Splunk** vem de `navGroups` (kernel 2.1.0); a ressincronização usa os eventos `schedule.published`, `schedule.changed` (kernel 2.5.0) e `schedule.deleted` (com `teamId`, kernel 2.4.0). Em kernel anterior o plugin não instala. O app 2.0 não verifica assinatura do pacote `.p365`: a barreira é o aceite do risco na instalação.
 - Node 22 ou mais novo.
 - Três acessos ao core, declarados em `requires` no manifesto e autorizados pelo administrador na instalação: `schedule:read` (plantões publicados), `members:read` (quem participa do rodízio e pode ser fallback) e `members:email` (casar o membro com o usuário do Splunk e enviar os avisos). Sem eles o `setup` falha com mensagem clara. O plugin lê esses dados pelo `ctx.core`, não direto das tabelas.
 - `SPLUNK_PLUGIN_KEK` no ambiente do host. Sem ela o plugin sobe, mas a integração fica indisponível.

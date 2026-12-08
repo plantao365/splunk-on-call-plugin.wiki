@@ -14,9 +14,11 @@ A troca segue o **início de cada plantão**, somado a um deslocamento configur�
 
 ### Janela de sincronização
 
-Cada sincronização lê e agenda no Splunk só os turnos dos próximos **N dias**, configurável por equipe em **Configuração > Escalonamento** (padrão sugerido: 14; de 1 a 90). A **Visão geral** mostra o N em uso e a data final da janela. Escalas publicadas além dela aparecem como "Nenhum turno publicado no período" e só entram quando a janela as alcançar.
+Cada sincronização lê os turnos dos próximos **N dias** (o *horizonte*), configurável por equipe em **Configuração > Sincronização** (padrão sugerido: 14; de 1 a 365). A **Visão geral** mostra o N em uso e a data até a qual a escala é enviada ao Splunk. Escalas publicadas além do horizonte aparecem como "Nenhum turno publicado no período" e só entram quando o horizonte as alcançar.
 
-A documentação do Splunk On-Call não define máximo de antecedência para override: o teto de 90 dias é do plugin. Janelas maiores fazem mais chamadas por sincronização (550 ms cada).
+O Splunk só agenda override até **90 dias à frente**. Com horizonte maior, o plugin envia só os 90 primeiros dias e o resto fica **pendente**: a Visão geral mostra quantos plantões estão pendentes e quando o primeiro passa a caber na janela (`team_config.pending_shifts` e `next_window_at`), e o job sincroniza nesse momento, mesmo com a releitura periódica desligada.
+
+O envio é feito em **lotes** de dias (padrão 30, de 7 a 90, por equipe), do plantão mais próximo para o mais distante; o log da execução registra os lotes. Horizontes maiores fazem mais chamadas por sincronização (550 ms cada). Uma execução tem no máximo **10 minutos**: o que sobrar fica como item `deferred` (Adiado), o pedido é recriado e a execução seguinte continua dali.
 
 ## Fluxo da sincronização
 
@@ -24,7 +26,7 @@ A documentação do Splunk On-Call não define máximo de antecedência para ove
 
 ![Fluxo da sincronização](images/03-fluxo-sincronizacao.png)
 
-**Fase A (transação curta).** Trava a equipe (impede execuções concorrentes), zera `sync_requested_at`, carrega config, segredos, turnos publicados da janela e `managed_overrides`. O registro da execução nasce aqui, com status `running`. Se não conseguiu a trava ou a integração está desativada ou incompleta, devolve `skipped`.
+**Fase A (transação curta).** Trava a equipe (impede execuções concorrentes; a trava dura 15 min e é renovada durante o trabalho), zera `sync_requested_at`, carrega config, segredos, turnos publicados da janela e `managed_overrides`. O registro da execução nasce aqui, com status `running`. Se não conseguiu a trava ou a integração está desativada ou incompleta, devolve `skipped`.
 
 **Fase B (sem transação aberta).** Fala com o Splunk:
 
@@ -36,9 +38,9 @@ A documentação do Splunk On-Call não define máximo de antecedência para ove
    - **ignorar** (`skipped`): começa em menos de 35 min (o Splunk exige mais de 30 min de antecedência) e não tem cobertura;
    - **remover**: override do plugin que deixou de valer e ainda não começou.
 4. Criar = criar o override + atribuir + gravar em `managed_overrides`. Se falhar depois de criar, apaga o override (não deixa órfão).
-5. Erro **sistêmico** (`auth`, `forbidden`, `rate_limited`, `unavailable`) interrompe tudo. Erro de item só marca o item.
+5. Erro **sistêmico** (`auth`, `forbidden`, `rate_limited`, `unavailable`, `circuit_open`) interrompe tudo. Erro de item só marca o item. Um 5xx do Splunk **só na atribuição** do override falha apenas aquele turno (o override recém-criado é apagado e a execução segue). A mensagem de um 5xx informa o endpoint e o motivo devolvido pelo Splunk (por exemplo `HTTP 500 em PUT /api-public/v1/overrides/...: motivo`). Depois de falhas sistêmicas repetidas o provider pausa as chamadas por 2 a 15 min (`circuit_open`).
 
-**Fase C.** Calcula o status, avisa o fallback se `failed` ou `partial`, conclui o registro em `sync_runs` e libera a trava.
+**Fase C.** Calcula o status, avisa o fallback se `failed` ou `partial`, conclui o registro em `sync_runs`, grava os pendentes além dos 90 dias e libera a trava.
 
 | Status | Quando |
 |---|---|
