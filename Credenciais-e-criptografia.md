@@ -9,7 +9,7 @@ API ID, API key e routing key são cifradas em repouso com **AES-256-GCM em enve
 - Formato: `v1.<versão da KEK>.<DEK cifrada>.<valor cifrado>`, em base64url.
 - A API nunca devolve o valor; a tela mostra só os últimos 4 caracteres (colunas `*_hint`, para não decifrar só para exibir).
 
-O plugin **não tem chave própria**: a chave é a env `ENCRYPTION_KEY` do servidor do Plantão365, compartilhada com os demais plugins. A `SPLUNK_PLUGIN_KEK` foi removida na 2.0.
+O administrador precisa autorizar os acessos `crypto:encrypt` e `crypto:decrypt` na instalação (tela **Plugins**); sem eles o plugin não sobe. O plugin **não tem chave própria**: a chave é a env `ENCRYPTION_KEY` do servidor do Plantão365, compartilhada com os demais plugins. A `SPLUNK_PLUGIN_KEK` foi removida na 2.0.
 
 ## Gerar e guardar a chave
 
@@ -27,7 +27,7 @@ Acrescente uma versão maior: `1:<antiga>,2:<nova>`. Novos valores usam a maior 
 
 ## Migração da 1.x para a 2.0
 
-A 2.0 exige o Plantão365 com kernel `^2.6.0`.
+A 2.0 exige o Plantão365 com kernel `^2.6.0`. A versão que passa a pedir os acessos `crypto:encrypt` e `crypto:decrypt` exige kernel `^2.7.0`.
 
 1. Atualize o Plantão365 para uma versão com `ctx.crypto`.
 2. Defina `ENCRYPTION_KEY` com **o mesmo valor** que `SPLUNK_PLUGIN_KEK` tinha. O formato do blob e a AAD não mudaram: as credenciais gravadas continuam legíveis, sem regravar.
