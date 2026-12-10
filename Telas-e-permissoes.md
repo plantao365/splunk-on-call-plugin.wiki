@@ -82,7 +82,7 @@ O kernel prefixa com `splunk-on-call.` e o Admin as atribui aos papéis em **Con
 
 ## Estados da Visão geral
 
-- *Integração indisponível*: `SPLUNK_PLUGIN_KEK` ausente ou inválida no servidor.
+- *Integração indisponível*: `ENCRYPTION_KEY` ausente ou inválida no servidor do Plantão365.
 - *Integração não configurada*: faltam endereço, credenciais, política ou usuário base.
 - *Credenciais configuradas, mas desativada*.
 - *Integração ativa*: mostra a janela de leitura da escala, os pendentes além dos 90 dias, a próxima leitura e a fila de sincronização.

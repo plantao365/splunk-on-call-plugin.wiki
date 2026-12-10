@@ -12,7 +12,7 @@ Pedido que continua *Pendente* bem além do início previsto: o job roda a cada 
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
-| "Integração indisponível" | `SPLUNK_PLUGIN_KEK` ausente ou inválida | Definir a chave no host e reiniciar |
+| "Integração indisponível" | `ENCRYPTION_KEY` do core ausente ou inválida | Definir a chave no servidor do Plantão365 e reiniciar a API |
 | Execução `skipped`: "Integração desativada ou incompleta" | Falta endereço, política, usuário base ou credencial | Completar e ativar |
 | `skipped`: "já em andamento" | Trava de outra execução | Aguardar |
 | `skipped`: "Nenhum turno publicado no período" | Escala não publicada na janela | Publicar a escala, ou aumentar a janela em Sincronização |

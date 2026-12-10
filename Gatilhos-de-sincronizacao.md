@@ -63,7 +63,7 @@ Execução por evento que termina `failed` ou `partial` reagenda: `sync_requeste
 | `business-routing` | Virada da routing key no modo horário comercial |
 | `reminders` | Avisos por e-mail do plantão (não depende do Splunk nem das credenciais) |
 
-Sem `SPLUNK_PLUGIN_KEK`, só o job de avisos é registrado.
+Sem `ENCRYPTION_KEY` no core, só o job de avisos é registrado.
 
 ## Limites do Splunk respeitados
 

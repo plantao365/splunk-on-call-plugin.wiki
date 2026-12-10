@@ -20,7 +20,7 @@
 | `server/reminders.ts`, `settings.ts` | Avisos por e-mail e configurações por equipe |
 | `server/staleness.ts` | Alerta de integração parada |
 | `server/provider/` | Contrato `OnCallProvider` e implementação VictorOps (Splunk On-Call) |
-| `server/config.ts`, `crypto.ts`, `runs.ts` | Configuração, criptografia, histórico |
+| `server/config.ts`, `crypto.ts`, `runs.ts` | Configuração, adaptador de `ctx.crypto` (cifra do core), histórico |
 | `server/core.ts`, `locks.ts` | Leitor do `ctx.core` (acessos do `requires`) e travas de provisionamento (`integration_locks`) |
 | `web/` | Telas React: `SplunkPage` (abas), `ConfigForm` (etapas `conn`, `team`, `rot`, `sync`, `esc`), `RotationStep`, `MembersPage`, `RemindersList` e `ReminderForm`, `SentRemindersPage`, `HistoryPage`, `RunDetailPage`, `StatusPage`; paths em `paths.ts` |
 | `migrations/` | Pares `NNNN_nome.up.sql`/`.down.sql` |

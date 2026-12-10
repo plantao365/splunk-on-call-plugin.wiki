@@ -56,7 +56,7 @@ A nova tentativa só vale com a releitura ligada. Desligada a releitura, o alert
 
 ## Passo a passo de ativação
 
-1. Defina `SPLUNK_PLUGIN_KEK` no host (veja [Credenciais e criptografia](Credenciais-e-criptografia)).
+1. Defina `ENCRYPTION_KEY` no servidor do Plantão365 (veja [Credenciais e criptografia](Credenciais-e-criptografia)).
 2. Em **Conexão**: endereço, API ID e API key. Salve e teste.
 3. Em **Time e política**: escolha o time e o usuário base, e **Criar política no Splunk**.
 4. Em **Sincronização**: janela, lotes e frequência (os padrões servem). Salve.
