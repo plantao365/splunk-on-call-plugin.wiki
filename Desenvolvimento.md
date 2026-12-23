@@ -22,7 +22,7 @@
 | `server/provider/` | Contrato `OnCallProvider` e implementação VictorOps (Splunk On-Call) |
 | `server/config.ts`, `crypto.ts`, `runs.ts` | Configuração, adaptador de `ctx.crypto` (cifra do core), histórico |
 | `server/core.ts`, `locks.ts` | Leitor do `ctx.core` (acessos do `requires`) e travas de provisionamento (`integration_locks`) |
-| `web/` | Telas React: `SplunkPage` (abas), `ConfigForm` (etapas `conn`, `team`, `rot`, `sync`, `esc`), `RotationStep`, `MembersPage`, `RemindersList` e `ReminderForm`, `SentRemindersPage`, `HistoryPage`, `RunDetailPage`, `StatusPage`; paths em `paths.ts` |
+| `web/` | Telas React: `SplunkPage` (abas), `ConfigForm` (etapas `conn`, `team`, `esc`, `rot` e ajustes `sync`), `ReviewStep`, `TeamPeople`, `RotationStep`, `MembersPage`, `RemindersList` e `ReminderForm`, `SentRemindersPage`, `HistoryPage`, `RunDetailPage`, `StatusPage`; paths em `paths.ts` |
 | `migrations/` | Pares `NNNN_nome.up.sql`/`.down.sql` |
 | `vendor/` | SDKs `@plantao365/plugin-sdk` e `web-sdk` 1.30.0 (tgz) |
 

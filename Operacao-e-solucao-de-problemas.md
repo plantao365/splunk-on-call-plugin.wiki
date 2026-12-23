@@ -15,7 +15,7 @@ Pedido que continua *Pendente* bem além do início previsto: o job roda a cada 
 | "Integração indisponível" | `ENCRYPTION_KEY` do core ausente ou inválida | Definir a chave no servidor do Plantão365 e reiniciar a API |
 | Execução `skipped`: "Integração desativada ou incompleta" | Falta endereço, política, usuário base ou credencial | Completar e ativar |
 | `skipped`: "já em andamento" | Trava de outra execução | Aguardar |
-| `skipped`: "Nenhum turno publicado no período" | Escala não publicada na janela | Publicar a escala, ou aumentar a janela em Sincronização |
+| `skipped`: "Nenhum turno publicado no período" | Escala não publicada na janela | Publicar a escala, ou aumentar a janela em Ajustes avançados |
 | Item `failed`: "Usuário não encontrado no Splunk" | E-mail do plantonista sem conta verificada no Splunk | Convidar em **Membros** e alinhar o e-mail nos dois sistemas |
 | Item `skipped`: "começa em menos de 30 minutos" | Turno sem cobertura já iniciado ou iminente | Ajustar manualmente no Splunk; vale a partir do próximo turno |
 | Erro `auth` | API ID/key inválidos | Regravar credenciais (as chamadas pausam por 15 min após o 401) |
@@ -27,10 +27,10 @@ Pedido que continua *Pendente* bem além do início previsto: o job roda a cada 
 | Plantões pendentes na Visão geral | Horizonte acima de 90 dias: o Splunk não agenda além disso | Nada: são agendados no dia em que o primeiro passa a caber na janela |
 | 409 `policy_has_custom_steps` | Policy tem rotação, webhook, e-mail ou outra policy | Confirmar a substituição ou criar policy nova |
 | 422 `fallback_user_missing` | Fallback sem conta no Splunk | Criar a conta ou remover da lista |
-| Etapa Rotação avisa "rotação desatualizada" | Horários da escala ou usuário base mudaram depois da criação | Ajustar em Teams > Rotations, ou excluir a rotation lá e **Reaplicar passos** |
+| Revisar e ativar avisa "rotação desatualizada" | Horários da escala ou usuário base mudaram depois da criação | Ajustar em Teams > Rotations, ou excluir a rotation lá e **Aplicar no Splunk** |
 | Alerta "Sem plantão ativo para hoje" | Sem turno publicado para hoje | Publicar ou corrigir a escala; sem turnos a cobertura do Splunk é esvaziada (veja [Como funciona](Como-funciona)) |
 | 409 ao ligar horário comercial | Policy única ligada | Desligar a policy única antes (veja [Modos de chamada](Modos-de-chamada)) |
-| Plantonista não aparece na rotation do Splunk | Rotação com as pessoas desligada | Ligar em Configuração > Rotação (ainda não validado no Splunk real) |
+| Plantonista não aparece na rotation do Splunk | Rotação com as pessoas desligada | Ligar em Configuração > Modo de chamada (ainda não validado no Splunk real) |
 
 ## Fallback
 

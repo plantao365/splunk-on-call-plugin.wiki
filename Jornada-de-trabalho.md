@@ -6,6 +6,6 @@ Durante a **jornada de trabalho** da equipe (Gestão > Escala, aba *Jornada de t
 - A jornada do dia é a **exceção por data** da equipe (Escala > exceções), se ela tiver períodos; senão, a jornada padrão em **dia útil que não seja feriado**. Fim de semana e feriado só entram por exceção.
 - O job de 1 minuto reavalia e só fala com o Splunk na entrada e na saída da jornada ou quando a lista de disponíveis muda (a assinatura do último estado fica em `team_config.workhours_applied`). Férias, folga e mudanças de jornada valem em até 1 minuto, sem depender de evento.
 - Membro sem conta no Splunk (pelo e-mail) fica de fora e é registrado no log. Se ninguém puder ser chamado, o passo normal é mantido. Se o Splunk falhar, tenta de novo no ciclo seguinte.
-- Policy com passos que o plugin não criou (webhook, e-mail, outra policy) não é substituída; o log avisa. **Reaplicar passos** em Time e política regrava o estado normal e a jornada reaplica no ciclo seguinte.
+- Policy com passos que o plugin não criou (webhook, e-mail, outra policy) não é substituída; o log avisa. **Aplicar no Splunk** em Revisar e ativar regrava o estado normal e a jornada reaplica no ciclo seguinte.
 - Com a **policy única** ligada, a jornada de trabalho deixa de rodar para a equipe (veja [Modos de chamada](Modos-de-chamada)).
 - Limite: alertas abertos antes da troca seguem o passo em que nasceram; só os novos usam a policy atual.

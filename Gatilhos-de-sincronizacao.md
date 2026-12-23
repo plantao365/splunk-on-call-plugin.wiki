@@ -35,7 +35,7 @@ Entre o evento e a execução existe um pedido pendente: `team_config.sync_reque
 
 ## Releitura periódica (`scheduled`)
 
-Rede de segurança (escala publicada sem evento, override apagado à mão no Splunk). A frequência é **por equipe**, em **Configuração > Sincronização** (colunas `refresh_*`, `retry_*` e `skipped_retry_minutes` de `team_config`):
+Rede de segurança (escala publicada sem evento, override apagado à mão no Splunk). A frequência é **por equipe**, em **Configuração > Ajustes avançados** (colunas `refresh_*`, `retry_*` e `skipped_retry_minutes` de `team_config`):
 
 | Ajuste | Padrão | Limite |
 |---|---|---|

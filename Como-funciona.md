@@ -10,11 +10,11 @@ Use uma **conta de serviço dedicada** como usuário base, não a de uma pessoa.
 
 ### Deslocamento da troca
 
-A troca segue o **início de cada plantão**, somado a um deslocamento configurável de **-720 a +720 minutos** (negativo antecipa, positivo atrasa). Está em **Configuração > Escalonamento > Avançado: horário da troca no Splunk**. Início e fim do override andam juntos, então turnos consecutivos continuam sem lacuna nem sobreposição.
+A troca segue o **início de cada plantão**, somado a um deslocamento configurável de **-720 a +720 minutos** (negativo antecipa, positivo atrasa). Está em **Configuração > Ajustes avançados > Avançado: horário da troca no Splunk**. Início e fim do override andam juntos, então turnos consecutivos continuam sem lacuna nem sobreposição.
 
 ### Janela de sincronização
 
-Cada sincronização lê os turnos dos próximos **N dias** (o *horizonte*), configurável por equipe em **Configuração > Sincronização** (padrão sugerido: 14; de 1 a 365). A **Visão geral** mostra o N em uso e a data até a qual a escala é enviada ao Splunk. Escalas publicadas além do horizonte aparecem como "Nenhum turno publicado no período" e só entram quando o horizonte as alcançar.
+Cada sincronização lê os turnos dos próximos **N dias** (o *horizonte*), configurável por equipe em **Configuração > Ajustes avançados** (padrão sugerido: 14; de 1 a 365). A **Visão geral** mostra o N em uso e a data até a qual a escala é enviada ao Splunk. Escalas publicadas além do horizonte aparecem como "Nenhum turno publicado no período" e só entram quando o horizonte as alcançar.
 
 O Splunk só agenda override até **90 dias à frente**. Com horizonte maior, o plugin envia só os 90 primeiros dias e o resto fica **pendente**: a Visão geral mostra quantos plantões estão pendentes e quando o primeiro passa a caber na janela (`team_config.pending_shifts` e `next_window_at`), e o job sincroniza nesse momento, mesmo com a releitura periódica desligada.
 

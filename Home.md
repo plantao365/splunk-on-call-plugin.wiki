@@ -19,7 +19,7 @@ O Splunk On-Call não tem "definir quem está de plantão". O plugin cria **over
 | [Como funciona](Como-funciona) | Modelo de overrides, horizonte (até 365 dias, lotes e pendentes) e fluxo da sincronização |
 | [Gatilhos de sincronização](Gatilhos-de-sincronizacao) | Eventos da escala, job, releitura periódica e retentativas configuráveis, manual |
 | [Política de escalonamento](Politica-de-escalonamento) | Passo 1 (base) e passo 2 (fallback), rotation e routing key |
-| [Configuração](Configuracao) | Etapas Conexão, Time e política, Rotação, Sincronização e Escalonamento |
+| [Configuração](Configuracao) | Etapas Conexão, Time e pessoas, Escalonamento, Modo de chamada e Revisar e ativar, mais os Ajustes avançados |
 | [Membros](Membros) | Vínculo de cada membro com o Splunk e convites |
 | [Modos de chamada](Modos-de-chamada) | Só plantão, horário comercial, policy única e rotação com as pessoas |
 | [Jornada de trabalho](Jornada-de-trabalho) | Todos são chamados durante a jornada da equipe |

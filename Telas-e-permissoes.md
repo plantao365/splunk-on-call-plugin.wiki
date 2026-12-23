@@ -2,7 +2,7 @@
 
 Capturas do plugin rodando no Plantão365 (menu **Integrações > Splunk**, um único item de menu). Os dados são de demonstração: equipe, pessoas, credenciais e histórico são fictícios, e o Splunk é simulado.
 
-O plugin tem um item de menu e **abas**: **Visão geral**, **Configuração** (etapas Conexão, Time e política, Rotação, Sincronização e Escalonamento), **Membros**, **Avisos** e **Histórico**. Rota base `/ext/splunk-on-call`, com `?tab=` para a aba (`config`, `members`, `reminders`, `history`; a Visão geral é a raiz) e `?step=` para a etapa da Configuração (`conn`, `team`, `rot`, `sync`, `esc`). Detalhe de execução em `history/:id` e formulário de aviso em `reminders/new` e `reminders/:key`.
+O plugin tem um item de menu e **abas**: **Visão geral**, **Configuração** (etapas Conexão, Time e pessoas, Escalonamento, Modo de chamada e Revisar e ativar, mais os Ajustes avançados), **Membros**, **Avisos** e **Histórico**. Rota base `/ext/splunk-on-call`, com `?tab=` para a aba (`config`, `members`, `reminders`, `history`; a Visão geral é a raiz) e `?step=` para a etapa da Configuração (`conn`, `team`, `esc`, `rot`, `review` e `sync` para os ajustes avançados). Detalhe de execução em `history/:id` e formulário de aviso em `reminders/new` e `reminders/:key`.
 
 ## Instalação
 
@@ -42,9 +42,9 @@ Seção da Visão geral com **só o que ainda não terminou**. O resultado das e
 
 ## Configuração
 
-Etapas Conexão, Time e política, Rotação, Sincronização e Escalonamento. Veja [Configuração](Configuracao), [Política de escalonamento](Politica-de-escalonamento) e [Modos de chamada](Modos-de-chamada).
+Etapas Conexão, Time e pessoas, Escalonamento, Modo de chamada e Revisar e ativar, mais os Ajustes avançados. Capturas de cada uma em [Configuração](Configuracao); veja também [Política de escalonamento](Politica-de-escalonamento) e [Modos de chamada](Modos-de-chamada).
 
-![Time e política](images/tela-config-time-politica.png)
+![Revisar e ativar](images/tela-config-revisao.png)
 
 ## Membros
 
@@ -66,7 +66,7 @@ Cada tentativa de trocar quem recebe a chamada, com origem (agendada, manual ou 
 
 ## Detalhe da execução
 
-Cada item do lote: turno, plantonista, usuário no Splunk, ação (criado, mantido, removido, ignorado, falhou, adiado) e o erro. *Adiado* é o item que ficou para a próxima execução porque o tempo desta (10 min) acabou. Neste exemplo, execução **parcial**: um turno ignorado por começar em menos de 30 minutos.
+Cada item do lote: turno, plantonista, usuário no Splunk, ação (criado, mantido, removido, ignorado, falhou, adiado) e o erro. *Adiado* é o item que ficou para a próxima execução porque o tempo desta (10 min) acabou. No exemplo, execução com sucesso: os turnos já estavam no Splunk e foram mantidos.
 
 ![Detalhe da execução](images/tela-execucao.png)
 

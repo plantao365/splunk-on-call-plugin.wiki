@@ -1,6 +1,6 @@
 # Modos de chamada
 
-Em **Configuração > Rotação**, o **modo de chamada** escolhe como o Splunk chama as pessoas. A prévia da semana mostra quem toca em cada janela.
+Em **Configuração > Modo de chamada**, o **modo de chamada** escolhe como o Splunk chama as pessoas. A prévia da semana mostra quem toca em cada janela.
 
 ![Modos de chamada](images/06-modos-de-chamada.png)
 
@@ -10,11 +10,11 @@ Em **Configuração > Rotação**, o **modo de chamada** escolhe como o Splunk c
 | **Plantão e horário comercial** | No expediente toca o time todo; a routing key vira sozinha na troca de horário |
 | **Policy única** | Uma policy só: expediente para todos e plantão para cada pessoa na sua janela |
 
-![Etapa Rotação](images/tela-config-rotacao.png)
+![Etapa Modo de chamada](images/tela-config-modo.png)
 
 ## Rotação com as pessoas (opcional)
 
-Em **Configuração > Rotação > Rotação com as pessoas** (desligada por padrão, por equipe), as telas Rotations e On-Call Schedule do Splunk passam a mostrar quem está de plantão em cada dia.
+Em **Configuração > Modo de chamada > Rotação com as pessoas** (desligada por padrão, por equipe), as telas Rotations e On-Call Schedule do Splunk passam a mostrar quem está de plantão em cada dia.
 
 - Cada janela regular do plantão (por dia da semana, dividida na meia-noite) vira um turno de um só dia da semana com `duration` de 7 dias, e a lista de membros traz o plantonista de cada semana, na ordem. As listas cobrem a janela enviada ao Splunk (o horizonte, limitado a 90 dias) mais uma semana.
 - O que foge da janela regular (feriado, exceção de data como 24/12 e 31/12, férias coletivas, troca de horário) não cabe na máscara: a posição daquela semana leva o usuário base e o plantão real continua como **override** sobre ele. Para o override ter quem substituir, turnos de **cobertura base** (usuário base) cobrem os intervalos fora das janelas regulares; nesses horários o horário comercial roteia para a policy do time todo.
@@ -25,7 +25,7 @@ Em **Configuração > Rotação > Rotação com as pessoas** (desligada por padr
 
 ## Horário comercial (time todo) e plantão
 
-Opcional, em **Configuração > Rotação**, modo **Plantão e horário comercial**. No expediente a chamada toca para **todos os membros vinculados da equipe ao mesmo tempo**; fora dele, em fins de semana e feriados, só o plantonista e o fallback.
+Opcional, em **Configuração > Modo de chamada**, modo **Plantão e horário comercial**. No expediente a chamada toca para **todos os membros vinculados da equipe ao mesmo tempo**; fora dele, em fins de semana e feriados, só o plantonista e o fallback.
 
 - **Como:** duas policies e uma routing key. Ligar cria a policy `Plantão365 - <equipe> (horário comercial)` (passo 1 com todos os membros vinculados; fallback no passo 2 só se não for do time) e aponta a routing key para a policy certa conforme o horário. Overrides não servem para isso: eles só trocam uma pessoa por outra, não mudam quem é acionado.
 - **Quando é expediente:** vem do Plantão365, sem configuração nova. É o que sobra fora da janela do plantão da equipe (Gestão > Escala > Horário do plantão; padrão: dias úteis 8h às 18h). Segue a mesma precedência do core: **exceção de horário da data** (ex.: 24/12 com plantão a partir das 12h), **feriado** (horário de feriado de Gestão > Escala, 8h às 8h por padrão) e, por fim, o horário do dia da semana. Fuso `America/Sao_Paulo`.
@@ -36,7 +36,7 @@ Opcional, em **Configuração > Rotação**, modo **Plantão e horário comercia
 
 ## Policy única (opcional)
 
-Em **Configuração > Rotação > Policy única** (desligada por padrão, por equipe; exige a política e o time do Splunk). Uma policy só carrega tudo, e a routing key fica sempre nela.
+Em **Configuração > Modo de chamada**, modo **Policy única** (sugerido antes da primeira ativação; exige a política e o time do Splunk). Uma policy só carrega tudo, e a routing key fica sempre nela.
 
 - A rotation com as pessoas ganha, nos intervalos fora do plantão, **um turno por membro** (`Comercial HH:MM-HH:MM (usuário)`); turnos de um membro só sobrepostos tocam todos. Membros seguem as regras do core (veja [Membros](Membros)); quem não tem conta no Splunk fica de fora. Mudar os membros recria a rotation.
 - **Feriado, exceção de data (24/12, 31/12) e troca de horário** que caem no horário comercial viram override: cada membro é substituído pelo plantonista no trecho, então só ele (e o fallback) recebe. O trecho dentro da janela do plantão segue como no modo de rotação com as pessoas.
